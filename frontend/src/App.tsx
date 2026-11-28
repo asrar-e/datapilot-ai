@@ -7,17 +7,11 @@ import {
 import {
   Activity,
   BarChart3,
-  Bell,
   ChevronRight,
-  CircleHelp,
-  Clock3,
   Database,
   FileSpreadsheet,
   LayoutDashboard,
-  MessageSquareText,
-  Search,
   Send,
-  Settings2,
   Sparkles,
   Upload,
   Zap,
@@ -189,21 +183,6 @@ function App() {
             ))}
           </div>
 
-          <div className="nav-group">
-            <div className="nav-label">MANAGEMENT</div>
-            <button
-              className={`nav-item ${activePage === "Query history" ? "active" : ""}`}
-              onClick={() => setActivePage("Query history")}
-            >
-              <Clock3 size={17} /><span>Query history</span>
-            </button>
-            <button
-              className={`nav-item ${activePage === "Settings" ? "active" : ""}`}
-              onClick={() => setActivePage("Settings")}
-            >
-              <Settings2 size={17} /><span>Settings</span>
-            </button>
-          </div>
         </div>
 
         <div className="sidebar-bottom">
@@ -212,16 +191,13 @@ function App() {
               <span>Connected datasets</span>
               <span>{datasets.length}</span>
             </div>
-            <div className="usage-track">
-              <div className="usage-fill" />
-            </div>
             <p>{totalRows.toLocaleString()} records available</p>
           </div>
           <div className="profile-button">
             <div className="profile-avatar">D</div>
             <div className="profile-copy">
-              <strong>DataPilot Admin</strong>
-              <span>Local workspace</span>
+              <strong>Portfolio Demo</strong>
+              <span>AWS EC2 deployment</span>
             </div>
           </div>
         </div>
@@ -239,15 +215,6 @@ function App() {
               <span style={{ background: apiOnline ? "#32c98a" : "#e7a34b" }} />
               {apiOnline ? "API connected" : "API disconnected"}
             </div>
-            <button className="icon-button" aria-label="Search">
-              <Search size={18} />
-            </button>
-            <button className="icon-button" aria-label="Notifications">
-              <Bell size={18} />
-            </button>
-            <button className="help-button">
-              <CircleHelp size={16} /> Help center
-            </button>
           </div>
         </header>
 
@@ -539,47 +506,11 @@ function App() {
             </section>
           )}
 
-          {activePage === "Query history" && (
-            <section>
-              <div className="welcome-row">
-                <div>
-                  <div className="eyebrow">WORKSPACE</div>
-                  <h1>Query <span>history.</span></h1>
-                  <p className="welcome-subtitle">
-                    Query history persistence will be added in the next backend phase.
-                  </p>
-                </div>
-              </div>
-              <div className="panel live-result-panel">
-                <MessageSquareText size={22} />
-                <p>Previous queries are not currently stored by the backend.</p>
-              </div>
-            </section>
-          )}
-
-          {activePage === "Settings" && (
-            <section>
-              <div className="welcome-row">
-                <div>
-                  <div className="eyebrow">CONFIGURATION</div>
-                  <h1>Workspace <span>settings.</span></h1>
-                  <p className="welcome-subtitle">
-                    Current local development configuration.
-                  </p>
-                </div>
-              </div>
-              <div className="panel live-result-panel">
-                <p>Backend API: {import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000"}</p>
-                <p>Connection: {apiOnline ? "Connected" : "Disconnected"}</p>
-                <p>Datasets: {datasets.length}</p>
-              </div>
-            </section>
-          )}
 
           <footer className="page-footer">
             <span>© 2026 DataPilot AI</span>
             <span><i /> Built for smarter decisions</span>
-            <span>v0.2.0 · Connected preview</span>
+            <span>v0.2.0 · AWS EC2 demo</span>
           </footer>
         </div>
       </main>
@@ -649,6 +580,7 @@ function QuestionInput({
   return (
     <div className="question-input">
       <input
+        aria-label="Ask a question about your dataset"
         value={question}
         onChange={(event) => setQuestion(event.target.value)}
         onKeyDown={(event) => {
